@@ -8,7 +8,7 @@ const K = {
   draft: 'gym.draft',
 };
 
-const DEFAULT_SETTINGS = { weightStep: 2.5, language: 'he', safetyAck: false };
+const DEFAULT_SETTINGS = { weightStep: 2.5, language: 'en' };
 
 const read = (k, fallback) => {
   try {
@@ -25,7 +25,8 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 export const store = {
   get planData() {
     let p = read(K.plan, null);
-    if (!p) {
+    // First run, or the untouched built-in v1 plan (Hebrew, leg curl): switch to the current default.
+    if (!p || (p.plan?.version === 1 && p.exercises?.leg_curl && !p.exercises?.leg_extension)) {
       p = { equipment: DEFAULT_EQUIPMENT, exercises: clone(DEFAULT_EXERCISES), plan: clone(DEFAULT_PLAN) };
       write(K.plan, p);
     }
@@ -62,14 +63,14 @@ export const store = {
     };
   },
 
-  /** Returns { kind: 'plan'|'backup', ... }; throws Error with Hebrew message on invalid input. */
+  /** Returns { kind: 'plan'|'backup', ... }; throws Error with a readable message on invalid input. */
   analyzeImport(obj) {
-    if (!obj || typeof obj !== 'object') throw new Error('הקובץ אינו JSON תקין');
-    if (!obj.plan || !Array.isArray(obj.plan.days)) throw new Error('חסר "plan.days" בקובץ');
+    if (!obj || typeof obj !== 'object') throw new Error('The file is not valid JSON');
+    if (!obj.plan || !Array.isArray(obj.plan.days)) throw new Error('Missing "plan.days" in the file');
     const exercises = obj.exercises || this.exercises;
     const missing = [];
     obj.plan.days.forEach((d) => (d.strength || []).forEach((s) => { if (!exercises[s.exerciseId]) missing.push(s.exerciseId); }));
-    if (missing.length) throw new Error('תרגילים חסרים בהגדרות: ' + [...new Set(missing)].join(', '));
+    if (missing.length) throw new Error('Exercises not defined: ' + [...new Set(missing)].join(', '));
     return { kind: Array.isArray(obj.log) ? 'backup' : 'plan' };
   },
 
@@ -87,8 +88,8 @@ export const store = {
   importBackup(obj) {
     write(K.plan, { equipment: obj.equipment || DEFAULT_EQUIPMENT, exercises: obj.exercises || clone(DEFAULT_EXERCISES), plan: obj.plan });
     write(K.user, { weights: obj.weights || {}, log: obj.log || [], suggestions: obj.suggestions || {} });
-    const keepAck = this.settings.safetyAck;
-    write(K.settings, { ...DEFAULT_SETTINGS, ...(obj.settings || {}), safetyAck: keepAck });
+    const { safetyAck, ...settings } = obj.settings || {};
+    write(K.settings, { ...DEFAULT_SETTINGS, ...settings, language: 'en' });
     this.saveDraft(null);
   },
 

@@ -7,30 +7,30 @@ export function renderSettings(root) {
   const s = store.settings;
   const plan = store.plan;
   root.innerHTML = `
-    <div class="card"><h2>הגדרות</h2>
-      <label class="field">צעד משקל ברירת מחדל
-        <select data-a="step">${[1, 1.25, 2, 2.5, 5].map((v) => `<option ${v === s.weightStep ? 'selected' : ''} value="${v}">${v} ק"ג</option>`).join('')}</select>
+    <div class="card"><h2>Settings</h2>
+      <label class="field">Default weight step
+        <select data-a="step">${[1, 1.25, 2, 2.5, 5].map((v) => `<option ${v === s.weightStep ? 'selected' : ''} value="${v}">${v} kg</option>`).join('')}</select>
       </label>
-      <p class="muted">חל על תרגילים שאין להם צעד משלהם (הרחקות וכפיפות מרפקים: 1 ק"ג).</p>
+      <p class="muted">Used by exercises without their own step (lateral raises and curls use 1 kg).</p>
     </div>
-    <div class="card"><h2>גיבוי</h2>
-      <p>ניקוי נתוני הדפדפן מוחק הכול – כדאי לייצא גיבוי מדי פעם.</p>
-      <button class="btn primary wide" data-a="export">⬇ ייצוא גיבוי (JSON)</button>
-      <label class="btn wide">⬆ ייבוא קובץ – תוכנית או גיבוי<input type="file" accept="application/json,.json" hidden data-a="import"></label>
-      <p class="muted">ייבוא תוכנית מחליף רק את התוכנית והתרגילים. היומן והמשקלים נשמרים.</p>
+    <div class="card"><h2>Backup</h2>
+      <p>Clearing browser data erases everything, so export a backup now and then.</p>
+      <button class="btn primary wide" data-a="export">⬇ Export backup (JSON)</button>
+      <label class="btn wide">⬆ Import plan or backup<input type="file" accept="application/json,.json" hidden data-a="import"></label>
+      <p class="muted">Importing a plan replaces only the plan and exercises. Your log and weights are kept.</p>
     </div>
-    <div class="card"><h2>תוכנית נוכחית</h2>
-      <p>${esc(plan.name || 'תוכנית')} · גרסה ${esc(plan.version)}</p>
-      <button class="btn ghost wide" data-a="reset-plan">החזר לתוכנית ברירת המחדל</button>
+    <div class="card"><h2>Current plan</h2>
+      <p>${esc(plan.name || 'Plan')} · version ${esc(plan.version)}</p>
+      <button class="btn ghost wide" data-a="reset-plan">Reset to the default plan</button>
     </div>
-    <div class="card"><h2>התקנה באנדרואיד</h2>
-      <p>ב-Chrome: תפריט ⋮ ← "התקנת אפליקציה" / "הוספה למסך הבית". האפליקציה עובדת גם בלי אינטרנט.</p>
+    <div class="card"><h2>Install on Android</h2>
+      <p>In Chrome: menu ⋮ → "Install app" / "Add to Home screen". The app works offline.</p>
     </div>
-    <div class="card"><a class="btn ghost wide" href="#/safety">⚠️ הנחיות בטיחות</a>
-      <button class="btn danger-outline wide" data-a="reset-all">מחק את כל הנתונים</button>
-      <p class="muted center">גרסה ${APP_VERSION}</p></div>`;
+    <div class="card">
+      <button class="btn danger-outline wide" data-a="reset-all">Delete all data</button>
+      <p class="muted center">Version ${APP_VERSION}</p></div>`;
 
-  root.querySelector('[data-a=step]').onchange = (e) => { store.saveSettings({ weightStep: Number(e.target.value) }); toast('נשמר'); };
+  root.querySelector('[data-a=step]').onchange = (e) => { store.saveSettings({ weightStep: Number(e.target.value) }); toast('Saved'); };
 
   root.querySelector('[data-a=export]').onclick = () => {
     const blob = new Blob([JSON.stringify(store.exportAll(), null, 2)], { type: 'application/json' });
@@ -52,29 +52,29 @@ export function renderSettings(root) {
       obj = JSON.parse(await f.text());
       ({ kind } = store.analyzeImport(obj));
     } catch (err) {
-      sheet('שגיאה בייבוא', `<p>${esc(err.message)}</p>`, [{ label: 'סגור', cls: 'ghost' }]);
+      sheet('Import failed', `<p>${esc(err.message)}</p>`, [{ label: 'Close', cls: 'ghost' }]);
       return;
     }
     if (kind === 'plan') {
-      sheet('ייבוא תוכנית', `<p>תוכנית: <b>${esc(obj.plan.name || '')}</b> גרסה ${esc(obj.plan.version)} · ${obj.plan.days.length} ימים.</p><p>היומן והמשקלים יישמרו. אימון פתוח (אם יש) יימחק.</p>`, [
-        { label: 'ייבא', cls: 'primary', run: () => { store.importPlan(obj); toast('התוכנית עודכנה ✔'); renderSettings(root); } },
-        { label: 'ביטול', cls: 'ghost' },
+      sheet('Import plan', `<p>Plan: <b>${esc(obj.plan.name || '')}</b> version ${esc(obj.plan.version)} · ${obj.plan.days.length} days.</p><p>Your log and weights are kept. An open workout (if any) will be discarded.</p>`, [
+        { label: 'Import', cls: 'primary', run: () => { store.importPlan(obj); toast('Plan updated ✔'); renderSettings(root); } },
+        { label: 'Cancel', cls: 'ghost' },
       ]);
     } else {
-      sheet('שחזור גיבוי', `<p>הגיבוי מכיל ${obj.log.length} אימונים. <b>כל הנתונים הנוכחיים יוחלפו</b> (תמונות אישיות נשמרות).</p>`, [
-        { label: 'שחזר', cls: 'danger', run: () => { store.importBackup(obj); toast('הגיבוי שוחזר ✔'); renderSettings(root); } },
-        { label: 'ביטול', cls: 'ghost' },
+      sheet('Restore backup', `<p>The backup has ${obj.log.length} workouts. <b>All current data will be replaced</b> (your photos are kept).</p>`, [
+        { label: 'Restore', cls: 'danger', run: () => { store.importBackup(obj); toast('Backup restored ✔'); renderSettings(root); } },
+        { label: 'Cancel', cls: 'ghost' },
       ]);
     }
   };
 
-  root.querySelector('[data-a=reset-plan]').onclick = () => sheet('לחזור לתוכנית ברירת המחדל?', '<p>היומן והמשקלים נשמרים.</p>', [
-    { label: 'כן', cls: 'primary', run: () => { store.resetPlanToDefault(); renderSettings(root); toast('בוצע'); } },
-    { label: 'ביטול', cls: 'ghost' },
+  root.querySelector('[data-a=reset-plan]').onclick = () => sheet('Reset to the default plan?', '<p>Your log and weights are kept.</p>', [
+    { label: 'Yes', cls: 'primary', run: () => { store.resetPlanToDefault(); renderSettings(root); toast('Done'); } },
+    { label: 'Cancel', cls: 'ghost' },
   ]);
 
-  root.querySelector('[data-a=reset-all]').onclick = () => sheet('למחוק הכול?', '<p>יומן, משקלים, תמונות והגדרות יימחקו לצמיתות. מומלץ לייצא גיבוי קודם.</p>', [
-    { label: 'מחק הכול', cls: 'danger', run: async () => { store.resetAll(); await photos.clear(); location.hash = '#/safety'; location.reload(); } },
-    { label: 'ביטול', cls: 'ghost' },
+  root.querySelector('[data-a=reset-all]').onclick = () => sheet('Delete everything?', '<p>Log, weights, photos and settings will be permanently deleted. Export a backup first.</p>', [
+    { label: 'Delete all', cls: 'danger', run: async () => { store.resetAll(); await photos.clear(); location.hash = '#/today'; location.reload(); } },
+    { label: 'Cancel', cls: 'ghost' },
   ]);
 }

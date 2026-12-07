@@ -33,7 +33,7 @@ const PROPS = {
     `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${ACCENT}" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah)"/>`,
   curve: (a, c, b) =>
     `<path d="M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}" fill="none" stroke="${ACCENT}" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah)"/>`,
-  text: (p, t) => `<text x="${p[0]}" y="${p[1]}" font-size="13" font-family="sans-serif" fill="${ACCENT}" text-anchor="middle">${t}</text>`,
+  text: (p, t) => `<text x="${p[0]}" y="${p[1]}" font-size="13" font-family="sans-serif" direction="ltr" fill="${ACCENT}" text-anchor="middle">${t}</text>`,
 };
 
 function figure(pose) {
@@ -45,7 +45,9 @@ function figure(pose) {
     const c = i === 0 ? BODY : '#5a8fd0';
     s += ln(pose.hip, k, 8, c) + ln(k, a, 7, c);
   });
-  s += ln(pose.neck, pose.hip, 10);
+  s += pose.spine
+    ? `<path d="M${pose.neck[0]} ${pose.neck[1]} Q${pose.spine[0]} ${pose.spine[1]} ${pose.hip[0]} ${pose.hip[1]}" fill="none" stroke="${BODY}" stroke-width="10" stroke-linecap="round"/>`
+    : ln(pose.neck, pose.hip, 10);
   arms.forEach(([e, w], i) => {
     const c = i === 0 ? BODY : '#5a8fd0';
     s += ln(pose.neck, e, 6, c) + ln(e, w, 5, c);
@@ -99,7 +101,7 @@ const POSES = {
   ],
   pallof_press: [
     stand({ arms: [[[108, 92], [116, 82]]], props: [['cable', [10, 84], [116, 82]]], over: [['arrow', [125, 105], [160, 105]]] }),
-    stand({ arms: [[[128, 80], [152, 80]]], props: [['cable', [10, 84], [152, 80]]], over: [['text', [150, 115], 'לא להסתובב']] }),
+    stand({ arms: [[[128, 80], [152, 80]]], props: [['cable', [10, 84], [152, 80]]], over: [['text', [150, 115], 'no rotation']] }),
   ],
   goblet_squat_box: [
     stand({ arms: [[[110, 80], [100, 70]]], props: [['box', 122, 138, 45, 50]], over: [['kb', [94, 66]], ['arrow', [180, 60], [180, 115]]] }),
@@ -127,19 +129,25 @@ const POSES = {
     { head: [30, 175], neck: [46, 178], hip: [100, 178], legs: [[[132, 145], [150, 184]]], arms: [[[70, 182], [92, 182]]], over: [['arrow', [100, 160], [100, 125]]] },
     { head: [30, 175], neck: [46, 178], hip: [100, 140], legs: [[[138, 128], [150, 184]]], arms: [[[70, 182], [92, 182]]] },
   ],
-  leg_curl: [
-    { head: [38, 108], neck: [55, 113], hip: [115, 113], legs: [[[150, 113], [186, 116]]], arms: [[[55, 132], [72, 132]]],
-      props: [['bench', 30, 160, 121]], over: [['pad', [186, 108]], ['curve', [186, 95], [180, 65], [158, 60]]] },
-    { head: [38, 108], neck: [55, 113], hip: [115, 113], legs: [[[150, 113], [166, 78]]], arms: [[[55, 132], [72, 132]]],
-      props: [['bench', 30, 160, 121]], over: [['pad', [170, 72]]] },
+  leg_extension: [
+    { head: [93, 46], neck: [95, 63], hip: [102, 122], legs: [[[142, 124], [144, 172]]], arms: [[[106, 96], [120, 124]]],
+      props: [['backrest', [86, 132], [82, 56]], ['box', 80, 128, 68, 10]], over: [['pad', [148, 166]], ['curve', [164, 178], [192, 160], [192, 122]]] },
+    { head: [93, 46], neck: [95, 63], hip: [102, 122], legs: [[[142, 124], [186, 112]]], arms: [[[106, 96], [120, 124]]],
+      props: [['backrest', [86, 132], [82, 56]], ['box', 80, 128, 68, 10]], over: [['pad', [190, 104]]] },
+  ],
+  cat_camel: [
+    { head: [54, 130], neck: [66, 120], spine: [98, 84], hip: [130, 120], legs: [[[130, 180], [170, 182]]], arms: [[[66, 152], [66, 182]]],
+      over: [['arrow', [98, 72], [98, 50]], ['text', [150, 60], 'round']] },
+    { head: [50, 104], neck: [66, 120], spine: [98, 142], hip: [130, 120], legs: [[[130, 180], [170, 182]]], arms: [[[66, 152], [66, 182]]],
+      over: [['arrow', [98, 98], [98, 120]], ['text', [150, 60], 'arch gently']] },
   ],
   suitcase_carry: [
     stand({ legs: [[[96, 146], [86, 184]], [[106, 146], [116, 184]]], arms: [[[101, 80], [102, 108]]], over: [['kb', [102, 104]], ['arrow', [130, 160], [185, 160]]] }),
-    stand({ legs: [[[104, 146], [114, 184]], [[96, 146], [86, 184]]], arms: [[[101, 80], [102, 108]]], over: [['kb', [102, 104]], ['text', [160, 150], '20 מ\'']] }),
+    stand({ legs: [[[104, 146], [114, 184]], [[96, 146], [86, 184]]], arms: [[[101, 80], [102, 108]]], over: [['kb', [102, 104]], ['text', [160, 150], '20 m']] }),
   ],
   farmer_carry: [
     front({ over: [['db', [82, 112], false], ['db', [118, 112], false], ['arrow', [140, 160], [190, 160]]] }),
-    front({ legs: [[[92, 148], [92, 184]], [[112, 146], [120, 180]]], over: [['db', [82, 112], false], ['db', [118, 112], false], ['text', [160, 150], '30 מ\'']] }),
+    front({ legs: [[[92, 148], [92, 184]], [[112, 146], [120, 180]]], over: [['db', [82, 112], false], ['db', [118, 112], false], ['text', [160, 150], '30 m']] }),
   ],
   dead_bug: [
     { head: [30, 172], neck: [46, 176], hip: [110, 176], legs: [[[112, 136], [146, 136]], [[110, 138], [142, 138]]], arms: [[[48, 145], [48, 112]], [[50, 145], [50, 112]]] },
@@ -148,7 +156,7 @@ const POSES = {
   ],
   side_plank: [
     { head: [42, 128], neck: [55, 142], hip: [120, 178], legs: [[[152, 180], [186, 182]]], arms: [[[52, 182], [80, 182]]], over: [['arrow', [120, 150], [120, 125]]] },
-    { head: [42, 128], neck: [55, 142], hip: [120, 162], legs: [[[152, 171], [186, 181]]], arms: [[[52, 182], [80, 182]]], over: [['text', [130, 120], 'קו ישר']] },
+    { head: [42, 128], neck: [55, 142], hip: [120, 162], legs: [[[152, 171], [186, 181]]], arms: [[[52, 182], [80, 182]]], over: [['text', [130, 120], 'straight line']] },
   ],
   lat_pulldown_one_arm: [
     { head: [100, 66], neck: [100, 83], hip: [102, 140], legs: [[[138, 140], [138, 184]]], arms: [[[103, 46], [105, 16]]],
@@ -188,7 +196,7 @@ const POSES = {
   smith_calf_raise: [
     { ...stand({ arms: [[[118, 64], [104, 50]]] }), props: [['rail', 102]], over: [['bar', [100, 52]], ['arrow', [150, 120], [150, 90]]] },
     { head: [100, 22], neck: [100, 39], hip: [100, 95], legs: [[[100, 135], [104, 174]]], arms: [[[118, 53], [104, 39]]],
-      props: [['rail', 102]], over: [['bar', [100, 41]], ['text', [150, 175], 'על הבהונות']] },
+      props: [['rail', 102]], over: [['bar', [100, 41]], ['text', [150, 175], 'on toes']] },
   ],
   triceps_pushdown: [
     stand({ arms: [[[102, 84], [80, 70]]], props: [['cable', [70, 5], [80, 70]]], over: [['arrow', [55, 80], [55, 120]]] }),
@@ -200,7 +208,7 @@ const POSES = {
   ],
   kb_rdl: [
     stand({ arms: [[[100, 80], [100, 112]]], over: [['kb', [100, 108]], ['curve', [140, 50], [150, 90], [130, 120]]] }),
-    { head: [54, 74], neck: [68, 84], hip: [118, 106], legs: [[[112, 146], [106, 184]]], arms: [[[72, 112], [80, 138]]], over: [['kb', [80, 134]], ['text', [40, 175], 'עד הברך']] },
+    { head: [54, 74], neck: [68, 84], hip: [118, 106], legs: [[[112, 146], [106, 184]]], arms: [[[72, 112], [80, 138]]], over: [['kb', [80, 134]], ['text', [40, 175], 'to knee']] },
   ],
 };
 
@@ -214,7 +222,7 @@ export const STAGE_ART = {
   stepper: render({
     head: [100, 28], neck: [100, 45], hip: [100, 100], legs: [[[110, 135], [104, 165]], [[96, 140], [92, 180]]],
     arms: [[[100, 74], [104, 100]]],
-    props: [['box', 70, 165, 60, 8], ['box', 70, 180, 60, 8]], over: [['text', [160, 40], 'גו זקוף']],
+    props: [['box', 70, 165, 60, 8], ['box', 70, 180, 60, 8]], over: [['text', [160, 40], 'upright']],
   }),
 };
 

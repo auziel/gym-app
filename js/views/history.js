@@ -7,7 +7,7 @@ export function renderHistory(root, params = {}) {
   if (params.exerciseId) return renderExerciseHistory(root, params.exerciseId);
 
   if (!log.length) {
-    root.innerHTML = '<div class="card"><h2>היסטוריה</h2><p class="muted">עוד אין אימונים ביומן. אחרי האימון הראשון יופיעו כאן ההתקדמות והגרפים.</p></div>';
+    root.innerHTML = '<div class="card"><h2>History</h2><p class="muted">No workouts logged yet. Progress and charts will appear here after your first workout.</p></div>';
     return;
   }
   const byEx = {};
@@ -19,21 +19,20 @@ export function renderHistory(root, params = {}) {
   const days = Object.fromEntries(store.plan.days.map((d) => [d.id, d.title]));
   const recent = [...log].reverse().slice(0, 12).map((l) => `
     <li><b>${fmtDate(l.date)}</b> · ${esc(days[l.dayId] || l.dayId)}
-      ${l.partial ? '<span class="badge">חלקי</span>' : ''}
-      ${(l.entries || []).some((e) => e.painFlag) || (l.backPain ?? 0) > 3 ? '<span class="badge red">כאב</span>' : ''}
-      <span class="muted">${(l.entries || []).length} תרגילים${l.finisherMinutes ? ` · ${l.finisherMinutes} דק' אירובי` : ''}${l.backPain !== undefined ? ` · גב ${l.backPain}/10` : ''}</span></li>`).join('');
+      ${l.partial ? '<span class="badge">partial</span>' : ''}
+      <span class="muted">${(l.entries || []).length} exercises${l.finisherMinutes ? ` · ${l.finisherMinutes} min cardio` : ''}</span></li>`).join('');
 
   const exList = Object.entries(byEx)
     .sort((a, b) => b[1].lastDate.localeCompare(a[1].lastDate))
     .map(([id, b]) => {
       const top = Math.max(...b.last.sets.map((s) => s.weight ?? 0));
       return `<li><a href="#/history/${id}"><span>${esc(exercises[id]?.name || id)}</span>
-        <span class="muted">${top ? fmtKg(top) : ''} · ${b.n} אימונים ‹</span></a></li>`;
+        <span class="muted">${top ? fmtKg(top) : ''} · ${b.n} sessions ›</span></a></li>`;
     }).join('');
 
   root.innerHTML = `
-    <div class="card"><h2>התקדמות לפי תרגיל</h2><ul class="link-list">${exList}</ul></div>
-    <div class="card"><h2>אימונים אחרונים</h2><ul class="log-list">${recent}</ul></div>`;
+    <div class="card"><h2>Progress by exercise</h2><ul class="link-list">${exList}</ul></div>
+    <div class="card"><h2>Recent workouts</h2><ul class="log-list">${recent}</ul></div>`;
 }
 
 function renderExerciseHistory(root, id) {
@@ -47,23 +46,21 @@ function renderExerciseHistory(root, id) {
     date: s.date,
     v: weighted ? Math.max(...s.sets.map((x) => x.weight ?? 0)) : s.sets.reduce((a, x) => a + (x.reps || 0), 0),
     reps: s.sets.map((x) => x.reps).join('/'),
-    pain: s.painFlag,
   }));
   const rows = [...sessions].reverse().map((s) => `<tr><td>${fmtDate(s.date)}</td>
-    <td>${s.sets.map((x) => (x.weight !== null && x.weight !== undefined ? `${x.weight}×${x.reps}` : x.reps)).join(', ')}</td>
-    <td>${s.painFlag ? '⚠️' : ''}</td></tr>`).join('');
+    <td>${s.sets.map((x) => (x.weight !== null && x.weight !== undefined ? `${x.weight}×${x.reps}` : x.reps)).join(', ')}</td></tr>`).join('');
   root.innerHTML = `
-    <a class="back" href="#/history">→ חזרה</a>
+    <a class="back" href="#/history">← Back</a>
     <div class="card"><h2>${esc(e?.name || id)}</h2>
-      <p class="muted">${weighted ? 'משקל מקסימלי לאימון (ק"ג)' : 'סך חזרות / יחידות לאימון'} · משקל עבודה נוכחי: ${fmtKg(store.getWeight(id))}</p>
+      <p class="muted">${weighted ? 'Top weight per session (kg)' : 'Total reps / units per session'} · Current working weight: ${fmtKg(store.getWeight(id))}</p>
       ${chart(points)}
     </div>
-    <div class="card"><table class="hist"><thead><tr><th>תאריך</th><th>סטים</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="card"><table class="hist"><thead><tr><th>Date</th><th>Sets</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-/** Minimal inline SVG line chart. Drawn LTR (time flows left→right) even in RTL UI. */
+/** Minimal inline SVG line chart. */
 function chart(points) {
-  if (points.length < 2) return '<p class="muted">הגרף יופיע אחרי שני אימונים לפחות.</p>';
+  if (points.length < 2) return '<p class="muted">The chart appears after at least two sessions.</p>';
   const W = 320, H = 170, P = { l: 34, r: 10, t: 12, b: 26 };
   const vs = points.map((p) => p.v);
   let min = Math.min(...vs), max = Math.max(...vs);
@@ -76,6 +73,6 @@ function chart(points) {
   const ticks = [min, (min + max) / 2, max].map((v) => `<text x="${P.l - 5}" y="${y(v) + 4}" text-anchor="end">${+v.toFixed(1)}</text><line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" class="grid"/>`).join('');
   const labelIdx = [0, Math.floor((points.length - 1) / 2), points.length - 1].filter((v, i, a) => a.indexOf(v) === i);
   const xl = labelIdx.map((i) => { const [, m, d] = points[i].date.split('-'); return `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${+d}/${+m}</text>`; }).join('');
-  const dots = points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="4" class="${p.pain ? 'pain' : ''}"><title>${p.date}: ${p.v} (${p.reps})</title></circle>`).join('');
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" dir="ltr" role="img" aria-label="גרף התקדמות">${ticks}<path d="${path}"/>${dots}${xl}</svg>`;
+  const dots = points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="4"><title>${p.date}: ${p.v} (${p.reps})</title></circle>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" dir="ltr" role="img" aria-label="Progress chart">${ticks}<path d="${path}"/>${dots}${xl}</svg>`;
 }

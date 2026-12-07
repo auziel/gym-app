@@ -52,15 +52,15 @@ document.addEventListener('visibilitychange', () => {
 // ---------- rest timer ----------
 let rest = null; // { end, total, el, iv }
 
-export function startRest(seconds, label = 'מנוחה') {
+export function startRest(seconds, label = 'Rest') {
   stopRest();
   const el = document.createElement('div');
   el.className = 'rest';
   el.innerHTML = `
     <div class="rest-ring"><div class="rest-fill"></div></div>
     <div class="rest-main"><div class="rest-label">${label}</div><div class="rest-time">${fmtTime(seconds)}</div></div>
-    <button class="btn small" data-a="plus">+15 שנ'</button>
-    <button class="btn small ghost" data-a="skip">דלג</button>`;
+    <button class="btn small" data-a="plus">+15 s</button>
+    <button class="btn small ghost" data-a="skip">Skip</button>`;
   document.body.appendChild(el);
   rest = { end: Date.now() + seconds * 1000, total: seconds, el };
   el.querySelector('[data-a=plus]').onclick = () => { rest.end += 15000; rest.total += 15; tick(); };
@@ -77,7 +77,7 @@ function tick() {
   if (left <= 0) {
     alarm();
     rest.el.classList.add('done');
-    rest.el.querySelector('.rest-label').textContent = 'הזמן נגמר – לסט הבא!';
+    rest.el.querySelector('.rest-label').textContent = 'Time\'s up – next set!';
     clearInterval(rest.iv);
     const el = rest.el;
     rest = null;
@@ -99,7 +99,7 @@ export function mountCountdown(host, state, onDone) {
   let last = 0;
   const render = () => {
     host.querySelector('.cd-time').textContent = fmtTime(state.remaining);
-    host.querySelector('.cd-btn').textContent = state.running ? 'השהה' : state.remaining < state.total ? 'המשך' : 'התחל טיימר';
+    host.querySelector('.cd-btn').textContent = state.running ? 'Pause' : state.remaining < state.total ? 'Resume' : 'Start timer';
   };
   const loop = () => {
     const now = Date.now();

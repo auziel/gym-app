@@ -32,29 +32,18 @@ export function suggestNext(weight, step) {
   return +(Math.ceil((weight * 1.025) / step) * step).toFixed(2);
 }
 
-export function recentPain(log, days = 14, now = new Date()) {
-  const since = now.getTime() - days * DAY;
-  return log.some((l) => new Date(l.date + 'T00:00:00').getTime() >= since && (l.entries || []).some((e) => e.painFlag));
+export function weekNotes(week) {
+  if (week <= 2) return ['Weeks 1–2: light weights, focus on technique.'];
+  if (week <= 4) return ['Weeks 3–4: one extra set on core and leg exercises.'];
+  return ['Week 5+: extra set on core and legs. Optional: swap in a light kettlebell RDL (to knee height) and squat slightly deeper.'];
 }
 
-export function weekNotes(week, log) {
-  const notes = [];
-  if (week <= 2) notes.push('שבועות 1–2: משקלים קלים, דגש על טכניקה ועל תגובת הגב.');
-  else if (week <= 4) notes.push('שבועות 3–4: נוסף סט אחד לתרגילי ליבה ורגליים.');
-  else {
-    notes.push('שבוע 5 ואילך: נוסף סט לליבה ולרגליים.');
-    if (!recentPain(log)) notes.push('הגב שקט בשבועיים האחרונים – אפשר להחליף תרגיל לדדליפט רומני קל עם קטלבל (עד הברך) ולהעמיק מעט את הסקוואט.');
-    else notes.push('דווח כאב גב בשבועיים האחרונים – נשארים בלי RDL ובלי העמקת סקוואט כרגע.');
-  }
-  return notes;
-}
-
-const UNIT = { reps: '', m: ' מ\'', s: ' שנ\'' };
+const UNIT = { reps: '', m: ' m', s: ' s' };
 
 export function formatTarget(sets, reps, exercise) {
   const u = UNIT[exercise?.unit || 'reps'];
-  const side = exercise?.perSide ? ' לכל צד' : '';
+  const side = exercise?.perSide ? ' per side' : '';
   return `${sets} × ${reps}${u}${side}`;
 }
 
-export const unitLabel = (exercise) => ({ reps: 'חזרות', m: 'מטר', s: 'שניות' })[exercise?.unit || 'reps'];
+export const unitLabel = (exercise) => ({ reps: 'reps', m: 'meters', s: 'seconds' })[exercise?.unit || 'reps'];

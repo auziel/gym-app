@@ -37,11 +37,11 @@ export const fmtTime = (sec) => {
   return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 };
 
-export const fmtKg = (w) => (w === null || w === undefined ? '—' : `${+(+w).toFixed(2)} ק"ג`);
+export const fmtKg = (w) => (w === null || w === undefined ? '—' : `${+(+w).toFixed(2)} kg`);
 
-export const HE_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+export const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export const fmtDate = (iso) => {
   const d = new Date(iso + 'T00:00:00');
-  return `${HE_DAYS[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`;
+  return `${DAYS[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`;
 };
