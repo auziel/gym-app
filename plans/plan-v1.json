@@ -1,0 +1,646 @@
+{
+  "equipment": [
+    "kettlebell",
+    "dumbbells",
+    "leg_curl",
+    "smith",
+    "cable",
+    "stepper",
+    "treadmill",
+    "bench"
+  ],
+  "exercises": {
+    "chest_press": {
+      "restSeconds": 90,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "cable_fly"
+      ],
+      "name": "לחיצת חזה – סמית' או משקולות על ספסל",
+      "nameEn": "Dumbbell bench press",
+      "muscleGroup": "chest",
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "smith"
+      ],
+      "cue": "כפות רגליים על הרצפה, שכמות מקורבות, גב תחתון במנח טבעי (לא קשת מוגזמת).",
+      "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell%20bench%20press%20proper%20form"
+    },
+    "cable_row_one_arm": {
+      "restSeconds": 75,
+      "unit": "reps",
+      "perSide": true,
+      "weighted": true,
+      "alternates": [
+        "chest_supported_row"
+      ],
+      "name": "חתירה בכבל ביד אחת, בכריעה על ברך",
+      "nameEn": "Half kneeling single arm cable row",
+      "muscleGroup": "back",
+      "equipment": [
+        "cable"
+      ],
+      "cue": "גו זקוף, אגן ישר, משוך את המרפק לאחור בלי לסובב את הגו.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Half%20kneeling%20single%20arm%20cable%20row%20proper%20form"
+    },
+    "shoulder_press_seated": {
+      "restSeconds": 90,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "lateral_raise"
+      ],
+      "name": "לחיצת כתפיים בישיבה עם גב נתמך",
+      "nameEn": "Seated dumbbell shoulder press back support",
+      "muscleGroup": "shoulders",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "cue": "גב צמוד למשענת, בטן מכווצת. לא לקמר את הגב התחתון.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Seated%20dumbbell%20shoulder%20press%20back%20support%20proper%20form"
+    },
+    "face_pull": {
+      "restSeconds": 60,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "lateral_raise"
+      ],
+      "name": "פייס-פול בכבל",
+      "nameEn": "Cable face pull",
+      "muscleGroup": "shoulders",
+      "equipment": [
+        "cable"
+      ],
+      "cue": "משוך את החבל לכיוון הפנים, מרפקים גבוהים, סיבוב כתפיים החוצה.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Cable%20face%20pull%20proper%20form"
+    },
+    "pallof_press": {
+      "restSeconds": 60,
+      "unit": "reps",
+      "perSide": true,
+      "weighted": true,
+      "alternates": [
+        "dead_bug",
+        "side_plank"
+      ],
+      "name": "פאלוף פרס",
+      "nameEn": "Pallof press",
+      "muscleGroup": "core",
+      "equipment": [
+        "cable"
+      ],
+      "cue": "עמוד בצד לכבל, דחוף ידיים קדימה והחזק 2 שניות. אל תיתן לגו להסתובב.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Pallof%20press%20proper%20form"
+    },
+    "goblet_squat_box": {
+      "restSeconds": 90,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "smith_box_squat",
+        "step_up"
+      ],
+      "name": "סקוואט גביע עם קטלבל לספסל",
+      "nameEn": "Goblet box squat kettlebell",
+      "muscleGroup": "legs",
+      "equipment": [
+        "kettlebell",
+        "bench"
+      ],
+      "cue": "קטלבל צמוד לחזה, שב לאחור עד מגע קל בספסל, גב ישר, קום דרך העקבים.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Goblet%20box%20squat%20kettlebell%20proper%20form"
+    },
+    "hip_thrust_db": {
+      "restSeconds": 75,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "hip_thrust_smith",
+        "glute_bridge"
+      ],
+      "name": "הרמת אגן (היפ-ת'ראסט) עם משקולת",
+      "nameEn": "Dumbbell hip thrust",
+      "muscleGroup": "glutes",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "cue": "שכמות על הספסל, סנטר לחזה, הרם עד קו ישר כתפיים-ברכיים. לא לקמר את הגב בסוף.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell%20hip%20thrust%20proper%20form"
+    },
+    "leg_curl": {
+      "restSeconds": 60,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "glute_bridge"
+      ],
+      "name": "כפיפת ברכיים במכונה",
+      "nameEn": "Leg curl machine",
+      "muscleGroup": "legs",
+      "equipment": [
+        "leg_curl"
+      ],
+      "cue": "תנועה איטית ומבוקרת, אגן צמוד לריפוד. בלי תנופה.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Leg%20curl%20machine%20proper%20form"
+    },
+    "suitcase_carry": {
+      "restSeconds": 60,
+      "unit": "m",
+      "perSide": true,
+      "weighted": true,
+      "alternates": [
+        "farmer_carry"
+      ],
+      "name": "הליכת מזוודה עם קטלבל",
+      "nameEn": "Kettlebell suitcase carry",
+      "muscleGroup": "core",
+      "equipment": [
+        "kettlebell"
+      ],
+      "cue": "קטלבל ביד אחת, גו זקוף ולא נוטה לצד. צעדים קצרים ושקטים.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell%20suitcase%20carry%20proper%20form"
+    },
+    "dead_bug": {
+      "restSeconds": 45,
+      "unit": "reps",
+      "perSide": true,
+      "weighted": false,
+      "alternates": [
+        "bird_dog"
+      ],
+      "name": "דד-באג",
+      "nameEn": "Dead bug exercise",
+      "muscleGroup": "core",
+      "equipment": [],
+      "cue": "גב תחתון צמוד לרצפה כל הזמן. יד ורגל נגדיות מתרחקות לאט, נשיפה ארוכה.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Dead%20bug%20exercise%20proper%20form"
+    },
+    "side_plank": {
+      "restSeconds": 45,
+      "unit": "s",
+      "perSide": true,
+      "weighted": false,
+      "alternates": [
+        "pallof_press",
+        "bird_dog"
+      ],
+      "name": "פלאנק צידי",
+      "nameEn": "Side plank",
+      "muscleGroup": "core",
+      "equipment": [],
+      "cue": "מרפק מתחת לכתף, גוף בקו ישר. אפשר על הברכיים בהתחלה.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Side%20plank%20proper%20form"
+    },
+    "lat_pulldown_one_arm": {
+      "restSeconds": 75,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "cable_row_one_arm"
+      ],
+      "name": "משיכת כבל עליון ביד אחת",
+      "nameEn": "Single arm cable lat pulldown",
+      "muscleGroup": "back",
+      "equipment": [
+        "cable"
+      ],
+      "cue": "משוך את המרפק לכיוון הירך, כתף רחוקה מהאוזן. גו יציב.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Single%20arm%20cable%20lat%20pulldown%20proper%20form"
+    },
+    "chest_supported_row": {
+      "restSeconds": 75,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "cable_row_one_arm"
+      ],
+      "name": "חתירה עם משקולות בשכיבה על ספסל משופע",
+      "nameEn": "Chest supported dumbbell row",
+      "muscleGroup": "back",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "cue": "חזה צמוד לספסל (מוריד עומס מהגב התחתון), משוך מרפקים לאחור וקרב שכמות.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Chest%20supported%20dumbbell%20row%20proper%20form"
+    },
+    "cable_fly": {
+      "restSeconds": 60,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "chest_press"
+      ],
+      "name": "קרוס-אובר בכבלים (או לחיצה עם משקולות)",
+      "nameEn": "Cable crossover",
+      "muscleGroup": "chest",
+      "equipment": [
+        "cable"
+      ],
+      "cue": "צעד קטן קדימה, בטן מכווצת, מרפקים מעט כפופים. לחבר ידיים מול החזה.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Cable%20crossover%20proper%20form"
+    },
+    "lateral_raise": {
+      "restSeconds": 60,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "face_pull"
+      ],
+      "name": "הרחקת כתפיים לצדדים",
+      "nameEn": "Dumbbell lateral raise",
+      "muscleGroup": "shoulders",
+      "equipment": [
+        "dumbbells"
+      ],
+      "weightStep": 1,
+      "cue": "משקל קל, הרם עד גובה כתפיים, בלי תנופה מהגב.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell%20lateral%20raise%20proper%20form"
+    },
+    "farmer_carry": {
+      "restSeconds": 60,
+      "unit": "m",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "suitcase_carry"
+      ],
+      "name": "הליכת חקלאי עם משקולות",
+      "nameEn": "Dumbbell farmer carry",
+      "muscleGroup": "core",
+      "equipment": [
+        "dumbbells"
+      ],
+      "cue": "משקולת בכל יד, כתפיים לאחור, גו זקוף, הליכה רגועה.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell%20farmer%20carry%20proper%20form"
+    },
+    "hip_thrust_smith": {
+      "restSeconds": 90,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "hip_thrust_db",
+        "glute_bridge"
+      ],
+      "name": "הרמת אגן בסמית'",
+      "nameEn": "Smith machine hip thrust",
+      "muscleGroup": "glutes",
+      "equipment": [
+        "smith",
+        "bench"
+      ],
+      "cue": "מוט על האגן עם ריפוד, שכמות על הספסל, עצירה קצרה למעלה. בלי קשת בגב.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Smith%20machine%20hip%20thrust%20proper%20form"
+    },
+    "cable_pull_through": {
+      "restSeconds": 75,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "glute_bridge",
+        "hip_thrust_db"
+      ],
+      "name": "פול-ת'רו בכבל",
+      "nameEn": "Cable pull through",
+      "muscleGroup": "glutes",
+      "equipment": [
+        "cable"
+      ],
+      "cue": "גב לכבל, ציר מהירכיים (ישבן לאחור), גב ישר, עמידה דרך כיווץ עכוז.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Cable%20pull%20through%20proper%20form"
+    },
+    "smith_box_squat": {
+      "restSeconds": 90,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "goblet_squat_box",
+        "step_up"
+      ],
+      "name": "סקוואט בסמית' לספסל, רגליים מעט קדימה",
+      "nameEn": "Smith machine box squat",
+      "muscleGroup": "legs",
+      "equipment": [
+        "smith",
+        "bench"
+      ],
+      "cue": "משקל קל. רגליים מעט לפני המוט, שב לספסל בשליטה, גב ישר.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Smith%20machine%20box%20squat%20proper%20form"
+    },
+    "bird_dog": {
+      "restSeconds": 45,
+      "unit": "reps",
+      "perSide": true,
+      "weighted": false,
+      "alternates": [
+        "dead_bug"
+      ],
+      "name": "בירד-דוג",
+      "nameEn": "Bird dog exercise",
+      "muscleGroup": "core",
+      "equipment": [],
+      "cue": "על שש: יד ורגל נגדיות מתרחקות, אגן לא מסתובב. החזק 2 שניות.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Bird%20dog%20exercise%20proper%20form"
+    },
+    "glute_bridge": {
+      "restSeconds": 60,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": false,
+      "alternates": [
+        "hip_thrust_db"
+      ],
+      "name": "גשר עכוז על הרצפה",
+      "nameEn": "Glute bridge",
+      "muscleGroup": "glutes",
+      "equipment": [],
+      "cue": "שכיבה על הגב, ברכיים כפופות, הרם אגן עד קו ישר. עצירה קצרה למעלה.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Glute%20bridge%20proper%20form"
+    },
+    "step_up": {
+      "restSeconds": 60,
+      "unit": "reps",
+      "perSide": true,
+      "weighted": true,
+      "alternates": [
+        "goblet_squat_box"
+      ],
+      "name": "עלייה על מדרגה נמוכה",
+      "nameEn": "Low step up",
+      "muscleGroup": "legs",
+      "equipment": [
+        "bench",
+        "dumbbells"
+      ],
+      "cue": "מדרגה נמוכה, דחיפה דרך העקב של הרגל העליונה, גו זקוף.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Low%20step%20up%20proper%20form"
+    },
+    "smith_calf_raise": {
+      "restSeconds": 45,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [],
+      "name": "הרמות עקבים בסמית'",
+      "nameEn": "Smith machine calf raise",
+      "muscleGroup": "legs",
+      "equipment": [
+        "smith"
+      ],
+      "cue": "עלייה מלאה על הבהונות, ירידה איטית.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Smith%20machine%20calf%20raise%20proper%20form"
+    },
+    "triceps_pushdown": {
+      "restSeconds": 45,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [],
+      "name": "פשיטת מרפקים בכבל",
+      "nameEn": "Cable triceps pushdown",
+      "muscleGroup": "arms",
+      "equipment": [
+        "cable"
+      ],
+      "cue": "מרפקים צמודים לגוף, רק האמה זזה.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Cable%20triceps%20pushdown%20proper%20form"
+    },
+    "db_curl": {
+      "restSeconds": 45,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [],
+      "name": "כפיפת מרפקים עם משקולות",
+      "nameEn": "Dumbbell biceps curl",
+      "muscleGroup": "arms",
+      "equipment": [
+        "dumbbells"
+      ],
+      "weightStep": 1,
+      "cue": "מרפקים צמודים, בלי תנופה מהגב.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell%20biceps%20curl%20proper%20form"
+    },
+    "kb_rdl": {
+      "restSeconds": 90,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "cable_pull_through"
+      ],
+      "name": "דדליפט רומני קל עם קטלבל (עד גובה הברך)",
+      "nameEn": "Kettlebell romanian deadlift",
+      "muscleGroup": "legs",
+      "equipment": [
+        "kettlebell"
+      ],
+      "cue": "רק משבוע 5 ורק אם הגב שקט. ציר מהירכיים, גב ישר, ירידה עד הברך בלבד.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell%20romanian%20deadlift%20proper%20form"
+    }
+  },
+  "plan": {
+    "version": 1,
+    "name": "חזרה הדרגתית – גרסה 1",
+    "extras": [
+      "step_up",
+      "smith_calf_raise",
+      "triceps_pushdown",
+      "db_curl"
+    ],
+    "days": [
+      {
+        "id": "day1",
+        "dayOfWeek": 0,
+        "title": "עליון – דחיקה",
+        "warmup": {
+          "type": "treadmill",
+          "minutes": 5
+        },
+        "strength": [
+          {
+            "exerciseId": "chest_press",
+            "sets": 3,
+            "reps": "10"
+          },
+          {
+            "exerciseId": "cable_row_one_arm",
+            "sets": 3,
+            "reps": "12"
+          },
+          {
+            "exerciseId": "shoulder_press_seated",
+            "sets": 3,
+            "reps": "10"
+          },
+          {
+            "exerciseId": "face_pull",
+            "sets": 3,
+            "reps": "15"
+          },
+          {
+            "exerciseId": "pallof_press",
+            "sets": 3,
+            "reps": "10"
+          }
+        ],
+        "finisher": {
+          "type": "treadmill_incline",
+          "minutes": 10,
+          "incline": "3-8%"
+        }
+      },
+      {
+        "id": "day2",
+        "dayOfWeek": 1,
+        "title": "תחתון",
+        "warmup": {
+          "type": "stepper",
+          "minutes": 5
+        },
+        "strength": [
+          {
+            "exerciseId": "goblet_squat_box",
+            "sets": 3,
+            "reps": "10"
+          },
+          {
+            "exerciseId": "hip_thrust_db",
+            "sets": 3,
+            "reps": "12"
+          },
+          {
+            "exerciseId": "leg_curl",
+            "sets": 3,
+            "reps": "12"
+          },
+          {
+            "exerciseId": "suitcase_carry",
+            "sets": 3,
+            "reps": "20"
+          },
+          {
+            "exerciseId": "dead_bug",
+            "sets": 3,
+            "reps": "8"
+          },
+          {
+            "exerciseId": "side_plank",
+            "sets": 2,
+            "reps": "25"
+          }
+        ],
+        "finisher": {
+          "type": "treadmill_incline",
+          "minutes": 10,
+          "incline": "3-8%"
+        }
+      },
+      {
+        "id": "day3",
+        "dayOfWeek": 2,
+        "title": "עליון – משיכה",
+        "warmup": {
+          "type": "treadmill",
+          "minutes": 5
+        },
+        "strength": [
+          {
+            "exerciseId": "lat_pulldown_one_arm",
+            "sets": 3,
+            "reps": "12"
+          },
+          {
+            "exerciseId": "chest_supported_row",
+            "sets": 3,
+            "reps": "10"
+          },
+          {
+            "exerciseId": "cable_fly",
+            "sets": 3,
+            "reps": "12"
+          },
+          {
+            "exerciseId": "lateral_raise",
+            "sets": 3,
+            "reps": "12"
+          },
+          {
+            "exerciseId": "farmer_carry",
+            "sets": 3,
+            "reps": "30"
+          }
+        ],
+        "finisher": {
+          "type": "stepper",
+          "minutes": 10
+        }
+      },
+      {
+        "id": "day4",
+        "dayOfWeek": 3,
+        "title": "תחתון",
+        "warmup": {
+          "type": "stepper",
+          "minutes": 5
+        },
+        "strength": [
+          {
+            "exerciseId": "leg_curl",
+            "sets": 3,
+            "reps": "12"
+          },
+          {
+            "exerciseId": "hip_thrust_smith",
+            "sets": 3,
+            "reps": "10"
+          },
+          {
+            "exerciseId": "cable_pull_through",
+            "sets": 3,
+            "reps": "12"
+          },
+          {
+            "exerciseId": "smith_box_squat",
+            "sets": 3,
+            "reps": "10"
+          },
+          {
+            "exerciseId": "side_plank",
+            "sets": 2,
+            "reps": "20"
+          },
+          {
+            "exerciseId": "bird_dog",
+            "sets": 2,
+            "reps": "8"
+          }
+        ],
+        "finisher": {
+          "type": "treadmill_incline",
+          "minutes": 10,
+          "maxMinutes": 15,
+          "incline": "3-8%"
+        }
+      }
+    ]
+  }
+}
