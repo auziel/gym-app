@@ -25,10 +25,20 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 export const store = {
   get planData() {
     let p = read(K.plan, null);
-    // First run, or the untouched built-in v1 plan (Hebrew, leg curl): switch to the current default.
-    if (!p || (p.plan?.version === 1 && p.exercises?.leg_curl && !p.exercises?.leg_extension)) {
+    // First run, or an older untouched built-in plan: switch to the current default.
+    // Plans the user imported (not built-in) are never replaced.
+    const oldV1 = p && p.plan?.version === 1 && p.exercises?.leg_curl && !p.exercises?.leg_extension;
+    const isBuiltin = p && (p.plan?.builtin || /^Gradual return/.test(p.plan?.name || ''));
+    const outdated = isBuiltin && (p.plan?.version || 0) < DEFAULT_PLAN.version;
+    if (!p || oldV1 || outdated) {
       p = { equipment: DEFAULT_EQUIPMENT, exercises: clone(DEFAULT_EXERCISES), plan: clone(DEFAULT_PLAN) };
       write(K.plan, p);
+      // Carry the bench-squat weight over to the full-depth Smith squat once.
+      const u = read(K.user, null);
+      if (u?.weights && u.weights.smith_box_squat != null && u.weights.smith_squat == null) {
+        u.weights.smith_squat = u.weights.smith_box_squat;
+        write(K.user, u);
+      }
     }
     return p;
   },

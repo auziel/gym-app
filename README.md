@@ -35,7 +35,7 @@ A personal, mobile-first progressive web app for gym strength workouts. It needs
 Local run: `python3 -m http.server` in the repo root, then open http://localhost:8000.
 
 ## Updating the plan
-Edit a copy of [`plans/plan-v2.json`](plans/plan-v2.json), bump `plan.version`, and import it via **Settings → Import**.
+Edit a copy of [`plans/plan-v3.json`](plans/plan-v3.json), bump `plan.version`, and import it via **Settings → Import**.
 
 A plan file has `plan` (+ optional `exercises`, `equipment`) and **no `log`**. Importing a plan:
 - replaces only `plan` and `exercises`
@@ -69,7 +69,7 @@ A file that contains `log` is treated as a full backup and replaces everything; 
 ## Files
 - `index.html`, `css/app.css`: app shell
 - `js/app.js`: router
-- `js/store.js`: storage and plan migration
+- `js/store.js`: storage and plan migration (an untouched built-in plan is upgraded automatically; imported plans are never overwritten)
 - `js/photos.js`: IndexedDB photos
 - `js/plan-default.js`: default program and exercise library
 - `js/illustrations.js`: SVG poses
@@ -79,5 +79,5 @@ A file that contains `log` is treated as a full backup and replaces everything; 
 
 ## Notes
 - Leg machine: **leg extension**, used on Day 2 and Day 4.
-- Day 4 side plank is 2 × 20 s per side.
+- Wednesday: leg extension, dumbbell reverse lunge, cable glute kickback (no load on the back), full-depth Smith machine squat, side plank 2 × 20 s per side, bird dog.
 - Working weights start empty ("Light – set now").

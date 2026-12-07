@@ -353,6 +353,57 @@
       "cue": "On all fours, slowly round your back up, then gently let it sag and lift your head; move with your breath.",
       "videoUrl": "https://www.youtube.com/results?search_query=Cat-camel%20proper%20form"
     },
+    "db_reverse_lunge": {
+      "restSeconds": 75,
+      "unit": "reps",
+      "perSide": true,
+      "weighted": true,
+      "alternates": [
+        "step_up",
+        "goblet_squat_box"
+      ],
+      "name": "Dumbbell reverse lunge",
+      "muscleGroup": "legs",
+      "equipment": [
+        "dumbbells"
+      ],
+      "cue": "Dumbbells at your sides, step back, lower the back knee toward the floor, push through the front heel to stand.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell%20reverse%20lunge%20proper%20form"
+    },
+    "cable_glute_kickback": {
+      "restSeconds": 45,
+      "unit": "reps",
+      "perSide": true,
+      "weighted": true,
+      "alternates": [
+        "glute_bridge",
+        "hip_thrust_db"
+      ],
+      "name": "Cable glute kickback",
+      "muscleGroup": "glutes",
+      "equipment": [
+        "cable"
+      ],
+      "cue": "Ankle strap on a low cable, hold the frame, kick the leg straight back by squeezing the glute; keep the back still.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Cable%20glute%20kickback%20proper%20form"
+    },
+    "smith_squat": {
+      "restSeconds": 90,
+      "unit": "reps",
+      "perSide": false,
+      "weighted": true,
+      "alternates": [
+        "goblet_squat_box",
+        "db_reverse_lunge"
+      ],
+      "name": "Smith machine squat",
+      "muscleGroup": "legs",
+      "equipment": [
+        "smith"
+      ],
+      "cue": "Feet shoulder-width, slightly in front of the bar, squat as deep as you can with a neutral back, drive up through the whole foot.",
+      "videoUrl": "https://www.youtube.com/results?search_query=Smith%20machine%20squat%20proper%20form"
+    },
     "glute_bridge": {
       "restSeconds": 60,
       "unit": "reps",
@@ -445,8 +496,9 @@
     }
   },
   "plan": {
-    "version": 2,
-    "name": "Gradual return – v2",
+    "version": 3,
+    "name": "Gradual return – v3",
+    "builtin": true,
     "extras": [
       "step_up",
       "smith_calf_raise",
@@ -606,17 +658,17 @@
             "reps": "12"
           },
           {
-            "exerciseId": "hip_thrust_smith",
+            "exerciseId": "db_reverse_lunge",
             "sets": 3,
             "reps": "10"
           },
           {
-            "exerciseId": "cable_pull_through",
+            "exerciseId": "cable_glute_kickback",
             "sets": 3,
             "reps": "12"
           },
           {
-            "exerciseId": "smith_box_squat",
+            "exerciseId": "smith_squat",
             "sets": 3,
             "reps": "10"
           },

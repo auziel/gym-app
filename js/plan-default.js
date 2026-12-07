@@ -50,6 +50,12 @@ export const DEFAULT_EXERCISES = Object.fromEntries([
     cue: 'On all fours, reach opposite arm and leg out long, hold 2 s, keep the hips level.', alternates: ['dead_bug'] }),
   ex('cat_camel', { name: 'Cat-camel', muscleGroup: 'mobility', equipment: [], weighted: false, restSeconds: 0,
     cue: 'On all fours, slowly round your back up, then gently let it sag and lift your head; move with your breath.', alternates: [] }),
+  ex('db_reverse_lunge', { name: 'Dumbbell reverse lunge', muscleGroup: 'legs', equipment: ['dumbbells'], perSide: true,
+    cue: 'Dumbbells at your sides, step back, lower the back knee toward the floor, push through the front heel to stand.', alternates: ['step_up', 'goblet_squat_box'] }),
+  ex('cable_glute_kickback', { name: 'Cable glute kickback', muscleGroup: 'glutes', equipment: ['cable'], perSide: true, restSeconds: 45,
+    cue: 'Ankle strap on a low cable, hold the frame, kick the leg straight back by squeezing the glute; keep the back still.', alternates: ['glute_bridge', 'hip_thrust_db'] }),
+  ex('smith_squat', { name: 'Smith machine squat', muscleGroup: 'legs', equipment: ['smith'], restSeconds: 90,
+    cue: 'Feet shoulder-width, slightly in front of the bar, squat as deep as you can with a neutral back, drive up through the whole foot.', alternates: ['goblet_squat_box', 'db_reverse_lunge'] }),
   // extras & alternates
   ex('glute_bridge', { name: 'Glute bridge', muscleGroup: 'glutes', equipment: [], weighted: false, restSeconds: 60,
     cue: 'On your back, knees bent, lift the hips to a straight line and pause at the top.', alternates: ['hip_thrust_db'] }),
@@ -76,8 +82,9 @@ export const WARMUP_MOBILITY = [
 const s = (exerciseId, sets, reps) => ({ exerciseId, sets, reps: String(reps) });
 
 export const DEFAULT_PLAN = {
-  version: 2,
-  name: 'Gradual return – v2',
+  version: 3,
+  name: 'Gradual return – v3',
+  builtin: true,
   extras: OPTIONAL_EXTRAS,
   warmupMobility: WARMUP_MOBILITY,
   days: [
@@ -102,7 +109,7 @@ export const DEFAULT_PLAN = {
     {
       id: 'day4', dayOfWeek: 3, title: 'Lower',
       warmup: { type: 'stepper', minutes: 5 },
-      strength: [s('leg_extension', 3, 12), s('hip_thrust_smith', 3, 10), s('cable_pull_through', 3, 12), s('smith_box_squat', 3, 10), s('side_plank', 2, 20), s('bird_dog', 2, 8)],
+      strength: [s('leg_extension', 3, 12), s('db_reverse_lunge', 3, 10), s('cable_glute_kickback', 3, 12), s('smith_squat', 3, 10), s('side_plank', 2, 20), s('bird_dog', 2, 8)],
       finisher: { type: 'treadmill_incline', minutes: 10, maxMinutes: 15, incline: '3-8%' },
     },
   ],
