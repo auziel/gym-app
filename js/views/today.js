@@ -4,6 +4,10 @@ import { programWeek, effectiveSets, finisherMinutes, formatTarget, weekNotes } 
 import { STAGE_INFO } from '../plan-default.js';
 import { buildDraft } from './workout.js';
 import { unlockAudio } from './timer.js';
+import { showExerciseInfo } from './exercise-info.js';
+
+const infoBtn = (id, target) =>
+  `<button class="info-btn" data-info="${esc(id)}" data-target="${esc(target)}" aria-label="Exercise info">i</button>`;
 
 export function renderToday(root, params = {}) {
   const { plan, exercises } = store;
@@ -39,15 +43,17 @@ export function renderToday(root, params = {}) {
         const sets = effectiveSets(it, e, week);
         const w = store.getWeight(it.exerciseId);
         const sug = user.suggestions[it.exerciseId];
-        return `<li><div><b>${esc(e?.name || it.exerciseId)}</b><span class="muted">${formatTarget(sets, it.reps, e)}</span></div>
-          <div class="w">${e?.weighted === false ? '<span class="muted">bodyweight</span>' : w === null ? '<span class="muted">set</span>' : fmtKg(w)}${sug ? ' <span class="badge">⬆</span>' : ''}</div></li>`;
+        const target = formatTarget(sets, it.reps, e);
+        return `<li><div><b>${esc(e?.name || it.exerciseId)}</b><span class="muted">${target}</span></div>
+          <div class="w">${e?.weighted === false ? '<span class="muted">bodyweight</span>' : w === null ? '<span class="muted">set</span>' : fmtKg(w)}${sug ? ' <span class="badge">⬆</span>' : ''}</div>
+          ${infoBtn(it.exerciseId, target)}</li>`;
       })
       .join('');
     const fin = day.finisher;
     const mobility = (plan.warmupMobility || []).map((m) => exercises[m.exerciseId]?.name).filter(Boolean).join(' + ');
     const extras = (plan.extras || [])
       .filter((id) => exercises[id])
-      .map((id) => `<label class="check"><input type="checkbox" value="${id}"> ${esc(exercises[id].name)}</label>`)
+      .map((id) => `<div class="extra-row"><label class="check"><input type="checkbox" value="${id}"> ${esc(exercises[id].name)}</label>${infoBtn(id, '2 × 12')}</div>`)
       .join('');
     html += `<div class="card">
       <div class="row between"><h2>${esc(day.title)}</h2><span class="pill">Week ${week}</span></div>
@@ -63,6 +69,12 @@ export function renderToday(root, params = {}) {
     </div>`;
   }
   root.innerHTML = html;
+
+  root.querySelectorAll('[data-info]').forEach((b) => b.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    showExerciseInfo(b.dataset.info, b.dataset.target);
+  }));
 
   root.querySelector('[data-a=discard]')?.addEventListener('click', () => {
     sheet('Discard the open workout?', '<p>Checked sets will not be saved to the log.</p>', [

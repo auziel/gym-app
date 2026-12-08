@@ -176,3 +176,12 @@ input[type=range] { width: 100%; }
 .mob h3, .mob b { margin: 0; }
 .mob .art { margin: 8px 0 4px; }
 .tip { margin: 4px 0 8px; font-size: .95rem; }
+.info-btn {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--primary); background: transparent;
+  color: var(--primary); font: italic 700 1rem Georgia, serif; cursor: pointer; padding: 0;
+}
+.ex-list li .w { margin-inline-start: auto; }
+.extra-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.art.compact figure { max-width: 45%; }
+.art.compact { justify-content: center; }
+.target.small { font-size: 1.1rem; margin: 0 0 4px; }

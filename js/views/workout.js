@@ -1,6 +1,7 @@
 import { store, todayISO } from '../store.js';
 import { photos, downscale } from '../photos.js';
-import { getIllustration, STAGE_ART } from '../illustrations.js';
+import { STAGE_ART } from '../illustrations.js';
+import { figures } from './exercise-info.js';
 import { STAGE_INFO, WARMUP_MOBILITY } from '../plan-default.js';
 import { effectiveSets, finisherMinutes, formatTarget, topReps, suggestNext, unitLabel } from '../progression.js';
 import { esc, fmtKg, sheet, toast } from '../ui.js';
@@ -57,13 +58,6 @@ export function renderWorkout(root) {
   if (st.type === 'warmup' || st.type === 'finisher') renderCardio(host, ctx);
   else if (st.type === 'exercise') renderExercise(host, ctx);
   else renderSummary(host, ctx);
-}
-
-/** Start/end images for an exercise id, as <figure> elements. */
-function figures(exerciseId) {
-  const art = getIllustration(exerciseId, store.exercises[exerciseId]);
-  if (!art.length) return '<p class="muted">No illustration for this exercise</p>';
-  return art.map((svg, i) => `<figure>${svg}<figcaption>${art.length > 1 ? (i === 0 ? 'Start' : 'End') : ''}</figcaption></figure>`).join('');
 }
 
 // ---------------- warm-up / finisher ----------------
