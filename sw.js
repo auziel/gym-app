@@ -1,5 +1,5 @@
 // Cache-first app shell. Bump CACHE on every deploy so clients pick up new files.
-const CACHE = 'gym-app-v1.2.1';
+const CACHE = 'gym-app-v1.2.2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/store.js', './js/ui.js', './js/photos.js', './js/version.js',

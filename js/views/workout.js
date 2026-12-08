@@ -1,7 +1,7 @@
 import { store, todayISO } from '../store.js';
 import { photos, downscale } from '../photos.js';
 import { STAGE_ART } from '../illustrations.js';
-import { figures } from './exercise-info.js';
+import { figures, showExerciseInfo } from './exercise-info.js';
 import { STAGE_INFO, WARMUP_MOBILITY } from '../plan-default.js';
 import { effectiveSets, finisherMinutes, formatTarget, topReps, suggestNext, unitLabel } from '../progression.js';
 import { esc, fmtKg, sheet, toast } from '../ui.js';
@@ -9,16 +9,20 @@ import { startRest, stopRest, mountCountdown, keepAwake, unlockAudio } from './t
 
 const firstNum = (reps) => Number(String(reps).match(/\d+/)[0]);
 
+const EXTRA_SETS = 2;
+const EXTRA_REPS = 12;
+
+const exStage = (exerciseId, sets, reps, extra = false) => ({
+  type: 'exercise', exerciseId, sets, reps: String(reps), extra,
+  done: Array(sets).fill(null), skipped: false,
+});
+
 export function buildDraft(day, extras, week) {
   const ex = store.exercises;
-  const exStage = (exerciseId, sets, reps, extra = false) => ({
-    type: 'exercise', exerciseId, sets, reps: String(reps), extra,
-    done: Array(sets).fill(null), skipped: false,
-  });
   const stages = [];
   if (day.warmup) stages.push({ type: 'warmup', kind: day.warmup.type, minutes: day.warmup.minutes || 5 });
   day.strength.forEach((it) => stages.push(exStage(it.exerciseId, effectiveSets(it, ex[it.exerciseId], week), it.reps)));
-  extras.forEach((id) => stages.push(exStage(id, 2, 12, true)));
+  extras.forEach((id) => stages.push(exStage(id, EXTRA_SETS, EXTRA_REPS, true)));
   if (day.finisher) {
     stages.push({ type: 'finisher', kind: day.finisher.type, minutes: finisherMinutes(day.finisher, week), incline: day.finisher.incline || '' });
   }
@@ -86,12 +90,41 @@ function renderCardio(host, { draft, st, save, go }) {
       ${draft.stageIndex > 0 ? '<button class="btn ghost" data-a="prev">← Back</button>' : '<span></span>'}
       <button class="btn primary" data-a="next">${isWarm ? 'First exercise →' : 'Finish →'}</button>
     </div>
-    ${!isWarm ? '<button class="btn ghost wide" data-a="skip">Skip cardio</button>' : ''}`;
+    ${!isWarm ? '<button class="btn ghost wide" data-a="skip">Skip cardio</button>' : ''}
+    ${!isWarm ? addExtraBtn(draft) : ''}`;
   const stopCd = mountCountdown(host.querySelector('.countdown'), st.timer, () => { st.done = true; save(); toast('Done ✔'); });
   cleanup = () => { stopCd(); save(); };
   host.querySelector('[data-a=next]').onclick = () => { st.done = st.done || st.timer.remaining < st.timer.total; go(draft.stageIndex + 1); };
   host.querySelector('[data-a=prev]')?.addEventListener('click', () => go(draft.stageIndex - 1));
   host.querySelector('[data-a=skip]')?.addEventListener('click', () => { st.skipped = true; go(draft.stageIndex + 1); });
+  host.querySelector('[data-a=add-extra]')?.addEventListener('click', () => addExtraSheet(draft, save, go));
+}
+
+// ---------------- add an extra exercise during the workout ----------------
+const availableExtras = (draft) => {
+  const inWorkout = new Set(draft.stages.filter((s) => s.type === 'exercise').map((s) => s.exerciseId));
+  return (store.plan.extras || []).filter((id) => store.exercises[id] && !inWorkout.has(id));
+};
+
+const addExtraBtn = (draft) => (availableExtras(draft).length ? '<button class="btn wide" data-a="add-extra">＋ Add extra exercise</button>' : '');
+
+function addExtraSheet(draft, save, go) {
+  const ids = availableExtras(draft);
+  const body = `<p class="muted">Added as ${EXTRA_SETS} × ${EXTRA_REPS} and saved to the log like any other exercise.</p>
+    ${ids.map((id) => `<div class="extra-row"><button class="btn wide-left" data-add="${id}">＋ ${esc(store.exercises[id].name)}</button>
+      <button class="info-btn" data-info="${id}" aria-label="Exercise info">i</button></div>`).join('')}`;
+  const sh = sheet('Add extra exercise', body, [{ label: 'Cancel', cls: 'ghost' }]);
+  sh.el.querySelectorAll('[data-info]').forEach((b) => b.addEventListener('click', () => showExerciseInfo(b.dataset.info, `${EXTRA_SETS} × ${EXTRA_REPS}`)));
+  sh.el.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => {
+    // Extras go before the finisher cardio if it's still ahead, otherwise right before the summary.
+    const fin = draft.stages.findIndex((s) => s.type === 'finisher');
+    const summary = draft.stages.findIndex((s) => s.type === 'summary');
+    const pos = fin >= 0 && draft.stageIndex <= fin ? fin : summary;
+    draft.stages.splice(pos, 0, exStage(b.dataset.add, EXTRA_SETS, EXTRA_REPS, true));
+    save();
+    sh.close();
+    go(pos);
+  }));
 }
 
 // ---------------- exercise ----------------
@@ -243,15 +276,17 @@ function renderSummary(host, { draft, go }) {
     const e = exercises[s.exerciseId];
     const done = s.done.filter(Boolean);
     const txt = done.length ? done.map((d) => (d.weight !== null && d.weight !== undefined ? `${d.weight}×${d.reps}` : `${d.reps}`)).join(', ') : s.skipped ? 'skipped' : 'not done';
-    return `<li><b>${esc(e?.name || s.exerciseId)}</b><br><span class="muted">${esc(txt)}</span></li>`;
+    return `<li><b>${esc(e?.name || s.exerciseId)}</b>${s.extra ? ' <span class="badge">extra</span>' : ''}<br><span class="muted">${esc(txt)}</span></li>`;
   }).join('');
   host.innerHTML = `
     <p class="stage-kicker">Summary</p>
     <h2>Well done! 🎉</h2>
     <ul class="summary">${rows}</ul>
+    ${addExtraBtn(draft)}
     <button class="btn primary big" data-a="save">Save to log & finish</button>
     <button class="btn ghost wide" data-a="prev">← Back</button>`;
   host.querySelector('[data-a=prev]').onclick = () => go(draft.stageIndex - 1);
+  host.querySelector('[data-a=add-extra]')?.addEventListener('click', () => addExtraSheet(draft, () => store.saveDraft(draft), go));
   host.querySelector('[data-a=save]').onclick = () => {
     const n = finishWorkout(draft);
     location.hash = '#/today';
@@ -273,6 +308,7 @@ export function finishWorkout(draft) {
       if (!sets.length) return;
       const entry = { exerciseId: s.exerciseId, sets };
       if (s.swappedFrom) entry.swappedFrom = s.swappedFrom;
+      if (s.extra) entry.extra = true;
       entries.push(entry);
       const e = exercises[s.exerciseId];
       if (!e || e.weighted === false || s.closed) return;
@@ -290,7 +326,8 @@ export function finishWorkout(draft) {
       const used = fin.timer ? Math.round((fin.timer.total - fin.timer.remaining) / 60) : 0;
       rec.finisherMinutes = fin.skipped ? 0 : used || (fin.done ? fin.minutes : 0);
     }
-    if (draft.stages.some((s) => s.type === 'exercise' && !s.skipped && !s.closed && !s.done.every(Boolean))) rec.partial = true;
+    // Unfinished optional extras don't make the workout "partial".
+    if (draft.stages.some((s) => s.type === 'exercise' && !s.extra && !s.skipped && !s.closed && !s.done.every(Boolean))) rec.partial = true;
     u.log.push(rec);
   });
   store.saveDraft(null);

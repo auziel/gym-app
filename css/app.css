@@ -185,3 +185,5 @@ input[type=range] { width: 100%; }
 .art.compact figure { max-width: 45%; }
 .art.compact { justify-content: center; }
 .target.small { font-size: 1.1rem; margin: 0 0 4px; }
+.btn.wide-left { flex: 1; justify-content: flex-start; margin-top: 8px; }
+.extra-row .info-btn { margin-top: 8px; }
